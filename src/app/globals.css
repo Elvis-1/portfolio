@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0c1018;
+  --foreground: #e5eaf3;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.1);
+  --stroke: rgba(157, 179, 206, 0.24);
+  --text-muted: #9eaec7;
+  --brand-cyan: #38e4c6;
+  --brand-red: #ff4f6f;
+  --brand-gold: #ffbf5f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sora);
+  --font-mono: var(--font-space-grotesk);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sora), sans-serif;
+  overflow-x: hidden;
+}
+
+.app-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(56, 228, 198, 0.22), transparent 40%),
+    radial-gradient(circle at 82% 12%, rgba(255, 79, 111, 0.22), transparent 34%),
+    radial-gradient(circle at 72% 80%, rgba(255, 191, 95, 0.2), transparent 40%),
+    linear-gradient(115deg, #070a11 0%, #0b1320 40%, #0a1626 100%);
+  z-index: -2;
+}
+
+.noise-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.section-fade {
+  animation: riseIn 700ms ease-out both;
+}
+
+.timeline-item {
+  animation: riseIn 800ms ease-out both;
+}
+
+.timeline-item:nth-child(1) {
+  animation-delay: 70ms;
+}
+.timeline-item:nth-child(2) {
+  animation-delay: 140ms;
+}
+.timeline-item:nth-child(3) {
+  animation-delay: 210ms;
+}
+.timeline-item:nth-child(4) {
+  animation-delay: 280ms;
+}
+.timeline-item:nth-child(5) {
+  animation-delay: 350ms;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
